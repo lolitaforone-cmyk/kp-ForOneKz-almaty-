@@ -3,56 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Коммерческое предложение — [Название проекта / Клиента]</title>
+  <title>ForOne.kz — Презентация компании</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f5f6f8;
       --surface: #ffffff;
-      --text: #181a1f;
+      --text: #16181d;
       --muted: #5c6370;
-      --border: #e3e6ec;
-      --accent: #1f2937;
+      --border: #e2e6ee;
+      --accent: #1b2430;
       --accent-soft: #eef2f6;
       --highlight: #0f766e;
+      --highlight-soft: #e6f4f1;
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 24px 18px 72px;
     }
 
+    /* Верхняя панель */
     .topbar {
       position: sticky;
       top: 12px;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 15px;
+      font-weight: 800;
+      font-size: 16px;
       letter-spacing: 0.02em;
     }
 
@@ -74,7 +78,7 @@
       display: inline-flex;
       background: var(--accent-soft);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
     }
 
@@ -82,7 +86,7 @@
       border: 0;
       background: transparent;
       padding: 8px 14px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       color: var(--muted);
@@ -96,89 +100,122 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
-    .print-btn {
+    .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 13px;
-      border-radius: 9px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--accent-soft); }
+
+    .btn-primary {
+      background: var(--highlight);
+      border-color: var(--highlight);
+      color: #fff;
+    }
+
+    .btn-primary:hover { opacity: 0.92; background: var(--highlight); }
+
+    /* Навигация по разделам */
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .nav a {
+      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      cursor: pointer;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
     }
 
-    .print-btn:hover {
-      background: var(--accent-soft);
+    .nav a:hover {
+      color: var(--text);
+      border-color: #cbd5e1;
     }
 
+    /* Карточки */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
+      border-radius: 18px;
+      padding: 28px;
       margin-bottom: 18px;
     }
 
     .badge {
       display: inline-block;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--highlight);
-      background: #e6f4f1;
-      padding: 4px 10px;
+      background: var(--highlight-soft);
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      line-height: 1.22;
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.2;
     }
 
     h2 {
       margin: 0 0 14px;
-      font-size: 19px;
+      font-size: 20px;
     }
 
-    p {
-      margin: 0 0 12px;
-      color: var(--text);
+    h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
     }
 
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-    }
+    p { margin: 0 0 12px; }
 
-    .kpi-grid {
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
     }
 
-    .kpi {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .box {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 16px;
       background: #fafbfc;
     }
 
-    .kpi-label {
-      font-size: 12px;
-      color: var(--muted);
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
-    .kpi-value {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
@@ -201,34 +238,14 @@
       background: #fafbfc;
     }
 
-    .num {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .total-row td {
-      font-weight: 700;
-      font-size: 15px;
-      border-top: 2px solid var(--text);
-      border-bottom: 0;
-    }
+    .num { text-align: right; white-space: nowrap; }
 
     ul.clean-list {
       margin: 0;
       padding-left: 18px;
     }
 
-    ul.clean-list li {
-      margin-bottom: 8px;
-    }
-
-    body[data-mode="short"] .full-only {
-      display: none !important;
-    }
-
-    body[data-mode="full"] .short-only {
-      display: none !important;
-    }
+    ul.clean-list li { margin-bottom: 8px; }
 
     .mode-banner {
       display: flex;
@@ -246,14 +263,18 @@
       border: 0;
       background: none;
       color: var(--highlight);
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       padding: 0;
       text-decoration: underline;
     }
 
+    /* Режимы Кратко / Подробно */
+    body[data-mode="short"] .full-only { display: none !important; }
+    body[data-mode="full"] .short-only { display: none !important; }
+
     @media print {
-      .topbar, .mode-banner { display: none !important; }
+      .topbar, .nav, .mode-banner { display: none !important; }
       body { background: #fff; }
       .card { border: 1px solid #ddd; break-inside: avoid; }
     }
@@ -262,23 +283,250 @@
 <body data-mode="short">
   <div class="container">
 
+    <!-- Верхняя панель переключения -->
     <div class="topbar">
       <div class="brand">
-        КОМПАНИЯ / БРЕНД
-        <span>Коммерческое предложение № 24-11 • Действительно 10 рабочих дней</span>
+        ForOne.kz
+        <span>Стеновые панели, декоративные лувера и монтаж • Алматы</span>
       </div>
 
       <div class="controls">
         <div class="switcher" role="tablist" aria-label="Формат презентации">
           <button type="button" id="btn-short" class="active" onclick="setMode('short')">
-            Краткая версия
+            Кратко
           </button>
           <button type="button" id="btn-full" onclick="setMode('full')">
-            Подробная версия
+            Подробно
           </button>
         </div>
-        <button type="button" class="print-btn" onclick="window.print()">Сохранить в PDF</button>
+        <button type="button" class="btn" onclick="window.print()">PDF</button>
+        <a class="btn btn-primary" href="#contacts">Связаться</a>
       </div>
     </div>
 
-    <div class="
+    <!-- Навигация по мини-сайту -->
+    <nav class="nav">
+      <a href="#about">О компании</a>
+      <a href="#products">Продукция и услуги</a>
+      <a href="#formats">Форматы работы</a>
+      <a href="#conditions">Условия</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <!-- Баннер текущего режима -->
+    <div class="mode-banner short-only">
+      <span>Открыта <strong>краткая презентация</strong> для быстрого знакомства с компанией.</span>
+      <button type="button" class="link-btn" onclick="setMode('full')">Показать подробную версию →</button>
+    </div>
+
+    <div class="mode-banner full-only">
+      <span>Открыта <strong>подробная презентация</strong> с техническими деталями, этапами и регламентом работы.</span>
+      <button type="button" class="link-btn" onclick="setMode('short')">Переключить на краткую →</button>
+    </div>
+
+    <!-- Главный экран -->
+    <section class="card" id="about">
+      <span class="badge">Презентация компании</span>
+      <h1>Современные стеновые решения и монтаж под ключ для интерьеров и коммерческих объектов</h1>
+      <p class="muted">
+        Поставляем бамбуковые / SPC стеновые панели и декоративные лувера, выполняем расчёт материалов и профессиональный монтаж.
+      </p>
+
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="box">
+          <div class="kpi-value">7 дней / нед</div>
+          <div class="muted">Работа шоурума и консультации менеджеров</div>
+        </div>
+        <div class="box">
+          <div class="kpi-value">B2C • B2B • Дилеры</div>
+          <div class="muted">Работаем с частными клиентами, студиями, застройщиками и партнёрами</div>
+        </div>
+        <div class="box">
+          <div class="kpi-value">Под ключ</div>
+          <div class="muted">Подбор, расчёт, поставка материалов и СМР с закрывающими документами</div>
+        </div>
+      </div>
+
+      <div class="full-only" style="margin-top: 16px;">
+        <p>
+          Мы помогаем дизайнерам интерьера, архитекторам, строительным компаниям и частным заказчикам реализовывать выразительные акценты в интерьере — от квартир и домов до входных групп, офисов и коммерческих пространств.
+        </p>
+      </div>
+    </section>
+
+    <!-- Направления -->
+    <section class="card" id="products">
+      <h2>Продукция и услуги</h2>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Бамбуковые / SPC стеновые панели</h3>
+          <p class="muted short-only">Практичная отделка стен и сложных плоскостей с выразительной фактурой.</p>
+          <div class="full-only">
+            <p class="muted">Подходят для жилых и коммерческих интерьеров, акцентных зон и сложных геометрических элементов (включая откосы и короба).</p>
+            <ul class="clean-list">
+              <li>Аккуратные стыки и доборные элементы</li>
+              <li>Понятный расчёт расхода по размерам объекта</li>
+              <li>Подбор под стиль и бюджет проекта</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Декоративные лувера и рейки</h3>
+          <p class="muted short-only">Зонирование пространства, рельефные акценты и аккуратная геометрия.</p>
+          <div class="full-only">
+            <p class="muted">Используются для зонирования, оформления перегородок, стен и потолочных/настенных решений.</p>
+            <ul class="clean-list">
+              <li>Выразительный ритм и объём в интерьере</li>
+              <li>Сочетаемость с разными отделочными материалами</li>
+              <li>Подготовка спецификации под проект</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Монтаж и СМР</h3>
+          <p class="muted short-only">Профессиональная установка с соблюдением технологии и сроков.</p>
+          <div class="full-only">
+            <p class="muted">Выполняем монтажные работы с подготовкой к сдаче по акту выполненных работ (АВР).</p>
+            <ul class="clean-list">
+              <li>Раскрой и подгонка элементов по месту</li>
+              <li>Соблюдение технологии монтажа и чистоты на объекте</li>
+              <li>Сдача работ по акту выполненных работ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Расчёт и сопровождение проектов</h3>
+          <p class="muted short-only">Точный просчёт объёмов и материалов без лишних переплат.</p>
+          <div class="full-only">
+            <p class="muted">Готовим прозрачные расчёты под ТЗ, дизайн-проект или замеры объекта.</p>
+            <ul class="clean-list">
+              <li>Расчёт количества панелей, профилей и сопутствующих позиций</li>
+              <li>Оперативная корректировка при изменении ТЗ</li>
+              <li>Поддержка на этапах согласования и поставки</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форматы сотрудничества -->
+    <section class="card" id="formats">
+      <h2>Кому и как мы подходим</h2>
+
+      <div class="table-wrap short-only">
+        <table>
+          <thead>
+            <tr>
+              <th>Формат клиента</th>
+              <th>Что получаем</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Частные клиенты (B2C)</strong></td>
+              <td>Подбор решения в шоуруме, расчёт стоимости, поставка и монтаж под ключ</td>
+            </tr>
+            <tr>
+              <td><strong>Дизайнеры, архитекторы и застройщики (B2B)</strong></td>
+              <td>Проектные расчёты, образцы/подбор под задачу, комплектация и СМР</td>
+            </tr>
+            <tr>
+              <td><strong>Партнёры и дилеры</strong></td>
+              <td>Специальные партнёрские условия и поставки по согласованному регламенту</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap full-only">
+        <table>
+          <thead>
+            <tr>
+              <th>Сегмент</th>
+              <th>Ключевая ценность</th>
+              <th>Как строится работа</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Частные клиенты (B2C)</strong></td>
+              <td>Готовый результат без необходимости самому разбираться в деталях монтажа</td>
+              <td>Консультация и замер → расчёт и смета → оплата → поставка и монтаж → приёмка по АВР</td>
+            </tr>
+            <tr>
+              <td><strong>Дизайнеры, архитекторы, B2B</strong></td>
+              <td>Точное соответствие проекту и предсказуемые сроки реализации</td>
+              <td>Получение ТЗ / чертежей → подбор артикулов и расчёт → согласование КП → поставка / монтаж</td>
+            </tr>
+            <tr>
+              <td><strong>Дилеры и партнёры</strong></td>
+              <td>Выгодная маржинальность и понятные условия отгрузок</td>
+              <td>Заключение договора сотрудничества → согласование условий и скидок → заказы по предоплате</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Условия работы -->
+    <section class="card" id="conditions">
+      <h2>Условия работы</h2>
+      <ul class="clean-list">
+        <li><strong>Оплата:</strong> работаем по прозрачным коммерческим условиям (включая 100% предоплату перед отгрузкой для партнёрских/дилерских поставок и расчёт по договору для проектов).</li>
+        <li class="full-only"><strong>Документы:</strong> предоставляем коммерческие предложения, спецификации, накладные и акты выполненных работ (АВР).</li>
+        <li class="full-only"><strong>Сроки и актуальность:</strong> сроки поставки и монтажа зависят от объёма, наличия позиций и готовности объекта; актуальность цен фиксируется в конкретном КП.</li>
+      </ul>
+    </section>
+
+    <!-- Контакты -->
+    <section class="card" id="contacts">
+      <h2>Контакты и шоурум</h2>
+      <p class="muted">
+        Напишите нам, чтобы получить расчёт под ваш проект, записаться в шоурум или обсудить сотрудничество.
+      </p>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="box">
+          <h3>Отдел продаж и шоурум</h3>
+          <p class="muted" style="margin-bottom: 0;">
+            Город: Алматы<br />
+            График шоурума: ежедневно, без выходных<br />
+            Телефон / WhatsApp: <strong>[Укажите телефон]</strong><br />
+            Email: <strong>[Укажите email]</strong>
+          </p>
+        </div>
+        <div class="box">
+          <h3>Для отправки запроса</h3>
+          <p class="muted" style="margin-bottom: 0;">
+            Укажите размеры или площадь, желаемый материал (панели / лувера), нужен ли монтаж и город/район объекта — подготовим расчёт.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function setMode(mode) {
+      document.body.setAttribute('data-mode', mode);
+      document.getElementById('btn-short').classList.toggle('active', mode === 'short');
+      document.getElementById('btn-full').classList.toggle('active', mode === 'full');
+
+      const url = new URL(window.location);
+      url.searchParams.set('view', mode);
+      window.history.replaceState({}, '', url);
+    }
+
+    (function initModeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view');
+      if (view === 'full' || view === 'short') {
+        setMode(view);
+      }
+    })();
+  </script>
+</body>
+</html>
