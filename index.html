@@ -92,13 +92,20 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+
+    .btn:hover { background: var(--accent-soft); }
 
     .btn-primary {
       background: var(--highlight);
       border-color: var(--highlight);
       color: #fff;
     }
+
+    .btn-primary:hover { background: var(--highlight); opacity: 0.92; }
 
     .nav {
       display: flex;
@@ -117,6 +124,8 @@
       padding: 7px 12px;
       border-radius: 999px;
     }
+
+    .nav a:hover { color: var(--text); border-color: #cbd5e1; }
 
     .card {
       background: var(--surface);
@@ -209,12 +218,19 @@
       text-decoration: underline;
     }
 
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
     /* ПРАВИЛО ПЕРЕКЛЮЧЕНИЯ РЕЖИМОВ */
     body[data-mode="short"] .full-only { display: none !important; }
     body[data-mode="full"] .short-only { display: none !important; }
 
     @media print {
-      .topbar, .nav, .mode-banner { display: none !important; }
+      .topbar, .nav, .mode-banner, .contact-actions { display: none !important; }
       body { background: #fff; }
       .card { border: 1px solid #ddd; break-inside: avoid; }
     }
@@ -244,6 +260,7 @@
       <a href="#about">О компании</a>
       <a href="#gallery">Фото и примеры</a>
       <a href="#products">Продукция и услуги</a>
+      <a href="#visualization" class="full-only">Замер и визуализация</a>
       <a href="#conditions">Условия</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -255,7 +272,7 @@
     </div>
 
     <div class="mode-banner full-only">
-      <span>Открыта <strong>подробная версия</strong> со всеми материалами, фото и условиями работы.</span>
+      <span>Открыта <strong>подробная версия</strong> со всеми материалами, фото, визуализацией и условиями работы.</span>
       <button type="button" class="link-btn" onclick="setMode('short')">Свернуть до краткой →</button>
     </div>
 
@@ -278,14 +295,14 @@
         </div>
         <div class="box">
           <div class="kpi-value">Под ключ</div>
-          <div class="muted">Подбор, расчёт спецификации, поставка и СМР</div>
+          <div class="muted">Замер, визуализация, подбор, поставка и СМР</div>
         </div>
       </div>
 
       <!-- ДОПОЛНИТЕЛЬНЫЙ АБЗАЦ (ТОЛЬКО ДЛЯ ПОДРОБНОЙ ВЕРСИИ) -->
       <div class="full-only" style="margin-top: 16px;">
         <p>
-          Команда ForOne.kz помогает подбирать и реализовывать современные стеновые решения для жилых и коммерческих объектов. Мы берём на себя расчёт материалов по размерам или ТЗ, комплектацию заказа сопутствующими профилями и расходниками, а также монтажные работы с закрытием по акту выполненных работ (АВР).
+          Команда ForOne.kz помогает подбирать и реализовывать современные стеновые решения для жилых и коммерческих объектов. Мы берём на себя выезд на замер (в том числе день в день), разработку визуализации с объёмными решениями под стиль и интерьер, точный расчёт материалов по размерам или ТЗ, комплектацию заказа сопутствующими профилями и расходниками, а также монтажные работы с закрытием по акту выполненных работ (АВР).
         </p>
       </div>
     </section>
@@ -336,7 +353,7 @@
     <!-- БЛОК 3: ПРОДУКЦИЯ И УСЛУГИ -->
     <section class="card" id="products">
       <h2>Продукция и услуги</h2>
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="box">
           <h3>Стеновые панели</h3>
           <p class="muted short-only">Практичная отделка стен с подбором доборных профилей и точным расчётом количества.</p>
@@ -350,6 +367,12 @@
         </div>
 
         <div class="box">
+          <h3>Замер и визуализация</h3>
+          <p class="muted short-only">Оперативный замер и подбор решений под ваш интерьер.</p>
+          <p class="muted full-only">Выезд на замер день в день и визуализация проекта с объёмными решениями под стиль и интерьер, чтобы оценить результат до старта работ.</p>
+        </div>
+
+        <div class="box">
           <h3>Монтаж и СМР</h3>
           <p class="muted short-only">Профессиональная установка с соблюдением технологии и сдачей работ.</p>
           <p class="muted full-only">Раскрой, подгонка узлов, монтаж материалов и сопутствующих элементов, сдача по акту выполненных работ (АВР).</p>
@@ -357,34 +380,60 @@
       </div>
     </section>
 
-    <!-- БЛОК 4: УСЛОВИЯ СОТРУДНИЧЕСТВА -->
+    <!-- БЛОК 4: ЗАМЕР И ВИЗУАЛИЗАЦИЯ (ТОЛЬКО ДЛЯ ПОДРОБНОЙ ВЕРСИИ) -->
+    <section class="card full-only" id="visualization">
+      <h2>Услуга замера и визуализации проекта</h2>
+      <p class="muted">
+        Помогаем увидеть будущий результат заранее и исключить ошибки в расчётах размеров и стыков.
+      </p>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="box">
+          <h3>Выезд на замер день в день</h3>
+          <p class="muted" style="margin-bottom: 0;">
+            Оперативно выезжаем на объект (при наличии свободных окон — день в день), снимаем точные размеры стен, проёмов, откосов и сложных зон, оцениваем основание и условия монтажа.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Визуализация с объёмными решениями</h3>
+          <p class="muted" style="margin-bottom: 0;">
+            Подбираем объёмные решения из панелей и луверов под стиль и интерьер помещения, показываем раскладку и сочетания оттенков до начала закупки и монтажа.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 5: УСЛОВИЯ СОТРУДНИЧЕСТВА -->
     <section class="card" id="conditions">
       <h2>Условия сотрудничества</h2>
       <ul class="clean-list">
         <li><strong>Порядок оплаты:</strong> для партнёрских и дилерских поставок действует 100% предоплата перед отгрузкой; по проектным заказам и монтажу условия фиксируются в договоре и КП (включая расчёт по АВР).</li>
         <li class="full-only"><strong>Документооборот:</strong> оформляем договор, счёт на оплату, спецификацию, накладные и акты выполненных работ (АВР).</li>
         <li class="full-only"><strong>Партнёрам и дизайнерам:</strong> предлагаем понятные условия работы для дизайнеров интерьера, архитекторов и дилеров (включая партнёрские скидки и регламент отгрузок).</li>
-         <li class="full-only"><strong>Бонусы для дизайнеров:</strong> выгодные условия сотрудничества от каждого заказа.</li>
+        <li class="full-only"><strong>Бонусы для дизайнеров:</strong> выгодные условия сотрудничества от каждого заказа.</li>
       </ul>
     </section>
 
-    <!-- БЛОК 5: АДРЕС И КОНТАКТЫ -->
+    <!-- БЛОК 6: АДРЕС И КОНТАКТЫ -->
     <section class="card" id="contacts">
       <h2>Адрес и контакты</h2>
       <div class="grid-2">
         <div class="box">
           <h3>Шоурум и отдел продаж</h3>
-          <p class="muted" style="margin-bottom: 0;">
-            Город и адрес: г. Алматы, <strong>ул.Ауезова 163а</strong><br />
-            График работы: ежедневно (Пн-пт)<br />
-            Телефон / WhatsApp: <strong>+7 700 838 0789; +7 700 858 0789</strong><br />
-            Email / Instagram: <strong>@forone.kz</strong>
+          <p class="muted">
+            Адрес: г. Алматы, <strong>ул. Ауезова, 163а</strong><br />
+            График работы: <strong>Пн–Пт</strong><br />
+            Телефоны / WhatsApp: <strong>+7 700 838 0789; +7 700 858 0789</strong><br />
+            Instagram: <strong>@forone.kz</strong>
           </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/77008380789" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn" href="tel:+77008380789">Позвонить</a>
+          </div>
         </div>
         <div class="box">
           <h3>Как быстро получить расчёт</h3>
           <p class="muted" style="margin-bottom: 0;">
-            Напишите нам в WhatsApp или позвоните — укажите размеры или площадь, чтобы мы подготовили расчёт.
+            Напишите нам в WhatsApp или позвоните — укажите размеры или площадь, чтобы мы подготовили расчёт или записали на замер.
           </p>
         </div>
       </div>
