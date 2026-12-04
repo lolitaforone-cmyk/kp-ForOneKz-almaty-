@@ -6,14 +6,15 @@
   <title>ForOne.kz — Презентация компании</title>
   <style>
     :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --text: #16181d;
-      --muted: #5c6370;
-      --border: #e2e6ee;
-      --accent-soft: #eef2f6;
-      --highlight: #0f766e;
-      --highlight-soft: #e6f4f1;
+      --bg-gradient: linear-gradient(135deg, #070b09 0%, #0b1c15 50%, #06120e 100%);
+      --surface: rgba(18, 30, 25, 0.85);
+      --box-bg: rgba(255, 255, 255, 0.03);
+      --text: #f3f7f5;
+      --muted: #9eb3a8;
+      --border: rgba(46, 125, 92, 0.32);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --highlight: #10b981;
+      --highlight-hover: #059669;
     }
 
     * { box-sizing: border-box; }
@@ -22,9 +23,12 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      background: #070b09;
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.58;
+      min-height: 100vh;
     }
 
     .container {
@@ -43,23 +47,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 22, 18, 0.92);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 18px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .brand { font-weight: 800; font-size: 16px; }
+    .brand { font-weight: 800; font-size: 17px; color: #ffffff; letter-spacing: 0.02em; }
     .brand span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
 
     .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .switcher {
       display: inline-flex;
-      background: var(--accent-soft);
+      background: rgba(0, 0, 0, 0.4);
       padding: 4px;
       border-radius: 11px;
       border: 1px solid var(--border);
@@ -74,17 +78,18 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .switcher button.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      background: var(--highlight);
+      color: #04130d;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
     }
 
     .btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       padding: 8px 14px;
       border-radius: 10px;
@@ -95,17 +100,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: 0.2s ease;
     }
 
-    .btn:hover { background: var(--accent-soft); }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     .btn-primary {
-      background: var(--highlight);
-      border-color: var(--highlight);
-      color: #fff;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: #10b981;
+      color: #03140d;
+      font-weight: 700;
     }
 
-    .btn-primary:hover { background: var(--highlight); opacity: 0.92; }
+    .btn-primary:hover { opacity: 0.92; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
 
     .nav {
       display: flex;
@@ -121,34 +128,38 @@
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
+      transition: 0.2s ease;
     }
 
-    .nav a:hover { color: var(--text); border-color: #cbd5e1; }
+    .nav a:hover { color: #ffffff; border-color: var(--highlight); background: var(--accent-soft); }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 28px;
       margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     .badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--highlight);
-      background: var(--highlight-soft);
-      padding: 4px 11px;
+      color: #34d399;
+      background: var(--accent-soft);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.22; }
-    h2 { margin: 0 0 14px; font-size: 20px; }
-    h3 { margin: 0 0 6px; font-size: 16px; }
+    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.22; color: #ffffff; }
+    h2 { margin: 0 0 14px; font-size: 20px; color: #ffffff; }
+    h3 { margin: 0 0 6px; font-size: 16px; color: #ffffff; }
     p { margin: 0 0 12px; }
     .muted { color: var(--muted); font-size: 14px; }
 
@@ -168,7 +179,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      background: #fafbfc;
+      background: var(--box-bg);
     }
 
     /* Интерактивные карточки продукции */
@@ -176,9 +187,9 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      background: #fafbfc;
+      background: var(--box-bg);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -186,9 +197,9 @@
 
     .product-card:hover {
       border-color: var(--highlight);
-      background: #ffffff;
+      background: rgba(16, 185, 129, 0.08);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .card-link-hint {
@@ -198,7 +209,7 @@
       margin-top: 10px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--highlight);
+      color: #34d399;
     }
 
     /* Карточки фотографий */
@@ -206,7 +217,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      background: #fafbfc;
+      background: var(--box-bg);
     }
 
     .photo-card img {
@@ -214,17 +225,18 @@
       height: 220px;
       object-fit: cover;
       display: block;
-      background: #e5e7eb;
+      background: #11241c;
     }
 
     .photo-caption { padding: 12px 14px; }
-    .photo-caption strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .photo-caption strong { display: block; font-size: 14px; margin-bottom: 4px; color: #ffffff; }
     .photo-caption span { font-size: 13px; color: var(--muted); }
 
-    .kpi-value { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .kpi-value { font-size: 20px; font-weight: 800; margin-bottom: 4px; color: #34d399; }
 
-    ul.clean-list { margin: 0; padding-left: 18px; }
+    ul.clean-list { margin: 0; padding-left: 18px; color: var(--muted); }
     ul.clean-list li { margin-bottom: 8px; }
+    ul.clean-list strong { color: #ffffff; }
 
     .mode-banner {
       display: flex;
@@ -234,14 +246,16 @@
       padding: 12px 16px;
       border-radius: 12px;
       background: var(--accent-soft);
+      border: 1px solid var(--border);
       font-size: 13px;
       margin-bottom: 18px;
+      color: var(--text);
     }
 
     .link-btn {
       border: 0;
       background: none;
-      color: var(--highlight);
+      color: #34d399;
       font-weight: 700;
       cursor: pointer;
       padding: 0;
@@ -252,7 +266,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     /* ВСПЛЫВАЮЩЕЕ ОКНО С ФОТОГРАФИЯМИ ПОЗИЦИИ */
@@ -260,8 +274,8 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 8, 6, 0.82);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -271,15 +285,16 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #0d1d16 0%, #08120e 100%);
+      border: 1px solid var(--highlight);
       border-radius: 20px;
       max-width: 820px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      color: var(--text);
     }
 
     .modal-header {
@@ -292,8 +307,8 @@
 
     .modal-close {
       border: 1px solid var(--border);
-      background: var(--accent-soft);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -302,6 +317,8 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
+    .modal-close:hover { background: var(--highlight); color: #03140d; }
 
     .modal-gallery {
       display: grid;
@@ -314,7 +331,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      background: #fafbfc;
+      background: rgba(255, 255, 255, 0.03);
     }
 
     .modal-photo img {
@@ -322,7 +339,7 @@
       height: 210px;
       object-fit: cover;
       display: block;
-      background: #e5e7eb;
+      background: #11241c;
     }
 
     .modal-photo p {
@@ -336,10 +353,13 @@
     body[data-mode="short"] .full-only { display: none !important; }
     body[data-mode="full"] .short-only { display: none !important; }
 
+    /* Светлая тема для печати в PDF */
     @media print {
       .topbar, .nav, .mode-banner, .contact-actions, .card-link-hint, .modal-backdrop { display: none !important; }
-      body { background: #fff; }
-      .card { border: 1px solid #ddd; break-inside: avoid; }
+      body { background: #fff !important; color: #111 !important; }
+      .card, .box, .product-card, .photo-card { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+      h1, h2, h3, strong, .kpi-value { color: #111 !important; }
+      .muted, ul.clean-list { color: #444 !important; }
     }
   </style>
 </head>
@@ -408,7 +428,7 @@
 
       <!-- ДОПОЛНИТЕЛЬНЫЙ АБЗАЦ (ТОЛЬКО ДЛЯ ПОДРОБНОЙ ВЕРСИИ) -->
       <div class="full-only" style="margin-top: 16px;">
-        <p>
+        <p style="color: var(--text);">
           Команда ForOne.kz помогает подбирать и реализовывать современные стеновые решения для жилых и коммерческих объектов. Мы берём на себя выезд на замер (в том числе день в день), разработку визуализации с объёмными решениями под стиль и интерьер, точный расчёт материалов по размерам или ТЗ, комплектацию заказа сопутствующими профилями и расходниками, а также монтажные работы с закрытием по акту выполненных работ (АВР).
         </p>
       </div>
@@ -555,10 +575,10 @@
         <div class="box">
           <h3>Шоурум и отдел продаж</h3>
           <p class="muted">
-            Адрес: г. Алматы, <strong>ул. Ауезова, 163а</strong><br />
-            График работы: <strong>Пн–Пт</strong><br />
-            Телефоны / WhatsApp: <strong>+7 700 838 0789; +7 700 858 0789</strong><br />
-            Instagram: <strong>@forone.kz</strong>
+            Адрес: г. Алматы, <strong style="color: #fff;">ул. Ауезова, 163а</strong><br />
+            График работы: <strong style="color: #fff;">Пн–Пт</strong><br />
+            Телефоны / WhatsApp: <strong style="color: #fff;">+7 700 838 0789; +7 700 858 0789</strong><br />
+            Instagram: <strong style="color: #fff;">@forone.kz</strong>
           </p>
           <div class="contact-actions">
             <a class="btn btn-primary" href="https://wa.me/77008380789" target="_blank" rel="noopener">Написать в WhatsApp</a>
@@ -602,7 +622,6 @@
 
   <!-- СКРИПТЫ ПЕРЕКЛЮЧЕНИЯ РЕЖИМОВ И ФОТО-КАРТОЧЕК -->
   <script>
-    /* БАЗА ФОТОГРАФИЙ И ОПИСАНИЙ ДЛЯ КАЖДОГО ПУНКТА БЛОКА 3 */
     const PRODUCT_DETAILS = {
       panels: {
         title: "Бамбуковые / SPC стеновые панели",
@@ -614,127 +633,4 @@
         points: [
           "Быстрый монтаж без пыли, штукатурки и длительной сушки",
           "Ровные стыки и аккуратная отделка откосов, колонн и ниш",
-          "Устойчивость к повседневной эксплуатации в жилых и коммерческих зонах"
-        ]
-      },
-      louvers: {
-        title: "Декоративные лувера",
-        desc: "Объёмные реечные панели и перегородки для визуального зонирования и создания ритма на акцентных стенах.",
-        photos: [
-          { src: "louvers-1.jpg", caption: "Акцентная стена из декоративных луверов в гостиной / офисе" },
-          { src: "louvers-2.jpg", caption: "Зонирование пространства и сочетание с подсветкой" }
-        ],
-        points: [
-          "Создают глубину и архитектурный объём без сложного гипсокартона",
-          "Стабильная геометрия рейки по всей длине",
-          "Простой расчёт количества под ширину и высоту стены"
-        ]
-      },
-      stone: {
-        title: "Гибкий камень",
-        desc: "Лёгкий и пластичный отделочный материал с натуральной фактурой камня для плоских и радиусных поверхностей.",
-        photos: [
-          { src: "stone-1.jpg", caption: "Фактура гибкого камня на акцентной стене" },
-          { src: "stone-2.jpg", caption: "Применение на криволинейных элементах и колоннах" }
-        ],
-        points: [
-          "Облицовка округлых колонн, арок и сложных поверхностей без тяжёлой нагрузки на стену",
-          "Выразительный природный рельеф при небольшой толщине листа",
-          "Комплектуем подходящим клеевым составом и защитной пропиткой"
-        ]
-      },
-      silicate: {
-        title: "Панели из силикатного кальция",
-        desc: "Надёжные плиты высокой плотности для отделки, перегородок и объектов с повышенными требованиями к прочности.",
-        photos: [
-          { src: "silicate-1.jpg", caption: "Внешний вид и структура плиты из силикатного кальция" },
-          { src: "silicate-2.jpg", caption: "Применение панелей на коммерческом / жилом объекте" }
-        ],
-        points: [
-          "Высокая прочность, влагостойкость и стабильность размеров",
-          "Подходят для коммерческих помещений, коридоров и входных групп",
-          "Удобная обработка и монтаж на каркас или подготовленное основание"
-        ]
-      },
-      visual: {
-        title: "Выезд на замер и 3D-визуализация",
-        desc: "Снимаем замеры день в день и заранее показываем, как панели и лувера будут выглядеть именно в вашем интерьере.",
-        photos: [
-          { src: "visual-1.jpg", caption: "Пример визуализации с объёмными решениями под стиль помещения" },
-          { src: "visual-2.jpg", caption: "Схема раскладки панелей и расчёт узлов после замера" }
-        ],
-        points: [
-          "Выезд на замер день в день по Алматы",
-          "Подбор оттенков и объёмных решений под вашу мебель, пол и освещение",
-          "Точный расчёт без лишних остатков и переплат за материал"
-        ]
-      },
-      montage: {
-        title: "Монтаж и СМР под ключ",
-        desc: "Профессиональная бригада выполняет раскрой, подгонку сложных узлов и установку со сдачей по акту выполненных работ.",
-        photos: [
-          { src: "montage-1.jpg", caption: "Процесс точной подгонки панелей и профилей на объекте" },
-          { src: "montage-2.jpg", caption: "Готовый результат после завершения монтажа" }
-        ],
-        points: [
-          "Соблюдение технологии приклеивания и стыковки профилей",
-          "Аккуратная работа на чистовом ремонте",
-          "Закрытие работ официальным актом выполненных работ (АВР)"
-        ]
-      }
-    };
-
-    function openProduct(key) {
-      const item = PRODUCT_DETAILS[key];
-      if (!item) return;
-
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-desc').textContent = item.desc;
-
-      const gallery = document.getElementById('modal-gallery');
-      gallery.innerHTML = item.photos.map(p => `
-        <div class="modal-photo">
-          <img src="${p.src}" alt="${item.title}" />
-          <p>${p.caption}</p>
-        </div>
-      `).join('');
-
-      const points = document.getElementById('modal-points');
-      points.innerHTML = item.points.map(text => `<li>${text}</li>`).join('');
-
-      const waText = encodeURIComponent(`Здравствуйте! Интересует позиция: ${item.title}. Подскажите по наличию и расчёту.`);
-      document.getElementById('modal-wa').href = `https://wa.me/77008380789?text=${waText}`;
-
-      document.getElementById('product-modal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeProduct() {
-      document.getElementById('product-modal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function closeModalOnBackdrop(event) {
-      if (event.target.id === 'product-modal') closeProduct();
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeProduct();
-    });
-
-    function setMode(mode) {
-      document.body.setAttribute('data-mode', mode);
-      document.getElementById('btn-short').classList.toggle('active', mode === 'short');
-      document.getElementById('btn-full').classList.toggle('active', mode === 'full');
-      const url = new URL(window.location);
-      url.searchParams.set('view', mode);
-      window.history.replaceState({}, '', url);
-    }
-
-    (function init() {
-      const view = new URLSearchParams(window.location.search).get('view');
-      if (view === 'full' || view === 'short') setMode(view);
-    })();
-  </script>
-</body>
-</html>
+          "Устойчивость к повседневной эксплуатации в жи
