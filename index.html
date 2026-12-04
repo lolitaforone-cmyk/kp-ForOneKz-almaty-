@@ -633,4 +633,132 @@
         points: [
           "Быстрый монтаж без пыли, штукатурки и длительной сушки",
           "Ровные стыки и аккуратная отделка откосов, колонн и ниш",
-          "Устойчивость к повседневной эксплуатации в жи
+          "Устойчивость к повседневной эксплуатации в жилых и коммерческих зонах"
+        ]
+      },
+      louvers: {
+        title: "Декоративные лувера",
+        desc: "Объёмные реечные панели и перегородки для визуального зонирования и создания ритма на акцентных стенах.",
+        photos: [
+          { src: "louvers-1.jpg", caption: "Акцентная стена из декоративных луверов в гостиной / офисе" },
+          { src: "louvers-2.jpg", caption: "Зонирование пространства и сочетание с подсветкой" }
+        ],
+        points: [
+          "Создают глубину и архитектурный объём без сложного гипсокартона",
+          "Стабильная геометрия рейки по всей длине",
+          "Простой расчёт количества под ширину и высоту стены"
+        ]
+      },
+      stone: {
+        title: "Гибкий камень",
+        desc: "Лёгкий и пластичный отделочный материал с натуральной фактурой камня для плоских и радиусных поверхностей.",
+        photos: [
+          { src: "stone-1.jpg", caption: "Фактура гибкого камня на акцентной стене" },
+          { src: "stone-2.jpg", caption: "Применение на криволинейных элементах и колоннах" }
+        ],
+        points: [
+          "Облицовка округлых колонн, арок и сложных поверхностей без тяжёлой нагрузки на стену",
+          "Выразительный природный рельеф при небольшой толщине листа",
+          "Комплектуем подходящим клеевым составом и защитной пропиткой"
+        ]
+      },
+      silicate: {
+        title: "Панели из силикатного кальция",
+        desc: "Надёжные плиты высокой плотности для отделки, перегородок и объектов с повышенными требованиями к прочности.",
+        photos: [
+          { src: "silicate-1.jpg", caption: "Внешний вид и структура плиты из силикатного кальция" },
+          { src: "silicate-2.jpg", caption: "Применение панелей на коммерческом / жилом объекте" }
+        ],
+        points: [
+          "Высокая прочность, влагостойкость и стабильность размеров",
+          "Подходят для коммерческих помещений, коридоров и входных групп",
+          "Удобная обработка и монтаж на каркас или подготовленное основание"
+        ]
+      },
+      visual: {
+        title: "Выезд на замер и 3D-визуализация",
+        desc: "Снимаем замеры день в день и заранее показываем, как панели и лувера будут выглядеть именно в вашем интерьере.",
+        photos: [
+          { src: "visual-1.jpg", caption: "Пример визуализации с объёмными решениями под стиль помещения" },
+          { src: "visual-2.jpg", caption: "Схема раскладки панелей и расчёт узлов после замера" }
+        ],
+        points: [
+          "Выезд на замер день в день по Алматы",
+          "Подбор оттенков и объёмных решений под вашу мебель, пол и освещение",
+          "Точный расчёт без лишних остатков и переплат за материал"
+        ]
+      },
+      montage: {
+        title: "Монтаж и СМР под ключ",
+        desc: "Профессиональная бригада выполняет раскрой, подгонку сложных узлов и установку со сдачей по акту выполненных работ.",
+        photos: [
+          { src: "montage-1.jpg", caption: "Процесс точной подгонки панелей и профилей на объекте" },
+          { src: "montage-2.jpg", caption: "Готовый результат после завершения монтажа" }
+        ],
+        points: [
+          "Соблюдение технологии приклеивания и стыковки профилей",
+          "Аккуратная работа на чистовом ремонте",
+          "Закрытие работ официальным актом выполненных работ (АВР)"
+        ]
+      }
+    };
+
+    function openProduct(key) {
+      var item = PRODUCT_DETAILS[key];
+      if (!item) return;
+
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+
+      var galleryHtml = '';
+      for (var i = 0; i < item.photos.length; i++) {
+        var p = item.photos[i];
+        galleryHtml += '<div class="modal-photo"><img src="' + p.src + '" alt="' + item.title + '" /><p>' + p.caption + '</p></div>';
+      }
+      document.getElementById('modal-gallery').innerHTML = galleryHtml;
+
+      var pointsHtml = '';
+      for (var j = 0; j < item.points.length; j++) {
+        pointsHtml += '<li>' + item.points[j] + '</li>';
+      }
+      document.getElementById('modal-points').innerHTML = pointsHtml;
+
+      var waText = encodeURIComponent('Здравствуйте! Интересует позиция: ' + item.title + '. Подскажите по наличию и расчёту.');
+      document.getElementById('modal-wa').href = 'https://wa.me/77008380789?text=' + waText;
+
+      document.getElementById('product-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProduct() {
+      document.getElementById('product-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'product-modal') closeProduct();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeProduct();
+    });
+
+    function setMode(mode) {
+      document.body.setAttribute('data-mode', mode);
+      document.getElementById('btn-short').classList.toggle('active', mode === 'short');
+      document.getElementById('btn-full').classList.toggle('active', mode === 'full');
+      if (window.history && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('view', mode);
+        window.history.replaceState({}, '', url);
+      }
+    }
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get('view');
+      if (view === 'full' || view === 'short') setMode(view);
+    })();
+  </script>
+</body>
+</html>
