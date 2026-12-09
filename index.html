@@ -267,7 +267,7 @@
       margin-top: 14px;
     }
 
-    /* ВСПЛЫВАЮЩИЕ ОКНА */
+    /* ВСПЛЫВАЮЩЕЕ ОКНО С ФОТОГРАФИЯМИ И СОСТАВОМ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -347,12 +347,13 @@
       color: var(--muted);
     }
 
+    /* БЛОК PDF-КАТАЛОГА ВНИЗУ СТРАНИЦЫ */
     .pdf-upload-box {
       border: 1px dashed var(--border);
       border-radius: 14px;
       padding: 14px;
       background: rgba(0, 0, 0, 0.25);
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .pdf-row {
@@ -379,7 +380,7 @@
     body.mode-full .short-only { display: none; }
 
     @media print {
-      .topbar, .nav, .mode-banner, .contact-actions, .card-link-hint, .modal-backdrop { display: none !important; }
+      .topbar, .nav, .mode-banner, .contact-actions, .card-link-hint, .modal-backdrop, .pdf-upload-box { display: none !important; }
       body { background: #fff !important; color: #111 !important; }
       .card, .box, .product-card, .photo-card { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
       h1, h2, h3, strong, .kpi-value { color: #111 !important; }
@@ -401,7 +402,6 @@
           <button type="button" id="btn-short" class="active" onclick="setMode('short')">Кратко</button>
           <button type="button" id="btn-full" onclick="setMode('full')">Подробно</button>
         </div>
-        <button type="button" class="btn" onclick="openPdfModal()">Каталог PDF</button>
         <button type="button" class="btn" onclick="window.print()">Печать</button>
         <a class="btn btn-primary" href="#contacts">Контакты</a>
       </div>
@@ -416,6 +416,7 @@
       <a href="#visualization" class="full-only">Замер и визуализация</a>
       <a href="#conditions">Условия</a>
       <a href="#contacts">Контакты</a>
+      <a href="#catalog-pdf">Каталог PDF</a>
     </nav>
 
     <div class="mode-banner short-only">
@@ -581,7 +582,7 @@
       </div>
     </section>
 
-    <!-- НОВЫЙ БЛОК В РЕЖИМЕ "ПОДРОБНО": СОСТАВ МАТЕРИАЛОВ -->
+    <!-- БЛОК В РЕЖИМЕ "ПОДРОБНО": СОСТАВ МАТЕРИАЛОВ -->
     <section class="card full-only" id="composition">
       <h2>Состав материалов</h2>
       <p class="muted">
@@ -690,6 +691,36 @@
       </div>
     </section>
 
+    <!-- БЛОК 7: ОТДЕЛЬНОЕ ОКОШКО КАТАЛОГА PDF В САМОМ НИЗУ -->
+    <section class="card" id="catalog-pdf">
+      <span class="badge">Каталог продукции</span>
+      <h2 id="pdf-section-title">PDF-каталог — режим «Кратко»</h2>
+      <p class="muted" id="pdf-status-text">
+        Текущий файл для режима «Кратко»: catalog-short.pdf
+      </p>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="pdf-open-link" href="catalog-short.pdf" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
+        <a class="btn" id="pdf-download-link" href="catalog-short.pdf" download="ForOne-kz-short.pdf">Скачать PDF</a>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <iframe id="pdf-frame" src="catalog-short.pdf" style="width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 14px; background: #0a1510;" title="Предпросмотр PDF каталога"></iframe>
+      </div>
+
+      <div class="pdf-upload-box">
+        <strong style="font-size: 14px; color: #fff;">Подгрузить PDF-каталог для выбранного режима («Кратко» или «Подробно»)</strong>
+        <p class="muted" style="margin: 4px 0 0; font-size: 12px;">
+          Выберите PDF-файл с компьютера (сохранится для текущего режима в этом браузере) либо впишите имя файла из репозитория (например, catalog-short.pdf или catalog-full.pdf).
+        </p>
+        <div class="pdf-row">
+          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="input-field" onchange="handlePdfFileUpload(event)" />
+          <input type="text" id="pdf-url-input" class="input-field" placeholder="Имя файла или ссылка на PDF" />
+          <button type="button" class="btn btn-primary" onclick="savePdfUrl()">Сохранить PDF</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА ФОТО И СОСТАВА ПО КАЖДОЙ ПОЗИЦИИ -->
@@ -712,42 +743,6 @@
       <div class="contact-actions" style="margin-top: 18px;">
         <a class="btn btn-primary" id="modal-wa" href="https://wa.me/77008380789" target="_blank" rel="noopener">Запросить расчёт в WhatsApp</a>
         <button type="button" class="btn" onclick="closeProduct()">Закрыть</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ PDF-КАТАЛОГА ("КРАТКО" И "ПОДРОБНО") -->
-  <div class="modal-backdrop" id="pdf-modal" onclick="closePdfModalOnBackdrop(event)">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
-      <div class="modal-header">
-        <div>
-          <span class="badge" style="margin-bottom: 6px;">Каталог PDF</span>
-          <h2 id="pdf-modal-title" style="margin: 0;">PDF-каталог</h2>
-        </div>
-        <button type="button" class="modal-close" onclick="closePdfModal()" aria-label="Закрыть">×</button>
-      </div>
-
-      <p class="muted" id="pdf-status-text"></p>
-
-      <div class="contact-actions">
-        <a class="btn btn-primary" id="pdf-open-link" href="catalog-short.pdf" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
-        <a class="btn" id="pdf-download-link" href="catalog-short.pdf" download>Скачать PDF</a>
-      </div>
-
-      <div id="pdf-preview-wrap" style="margin-top: 14px;">
-        <iframe id="pdf-frame" src="" style="width: 100%; height: 340px; border: 1px solid var(--border); border-radius: 12px; background: #0a1510;" title="Предпросмотр PDF каталога"></iframe>
-      </div>
-
-      <div class="pdf-upload-box">
-        <strong style="font-size: 14px; color: #fff;">Подгрузить или указать PDF для текущего режима</strong>
-        <p class="muted" style="margin: 4px 0 0; font-size: 12px;">
-          Выберите PDF-файл с компьютера (сохранится для текущего режима в этом браузере) либо укажите имя файла в репозитории (например, catalog-short.pdf или catalog-full.pdf).
-        </p>
-        <div class="pdf-row">
-          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="input-field" onchange="handlePdfFileUpload(event)" />
-          <input type="text" id="pdf-url-input" class="input-field" placeholder="Имя файла или ссылка на PDF" />
-          <button type="button" class="btn btn-primary" onclick="savePdfUrl()">Сохранить путь</button>
-        </div>
       </div>
     </div>
   </div>
@@ -786,12 +781,12 @@
       }
     }
 
-    function openPdfModal() {
+    function updatePdfSection() {
       var modeLabel = currentMode === 'full' ? 'Подробно' : 'Кратко';
       var pdfSrc = PDF_CATALOGS[currentMode] || ('catalog-' + currentMode + '.pdf');
       var isDataUrl = pdfSrc.indexOf('data:application/pdf') === 0;
 
-      document.getElementById('pdf-modal-title').textContent = 'PDF-каталог — режим «' + modeLabel + '»';
+      document.getElementById('pdf-section-title').textContent = 'PDF-каталог — режим «' + modeLabel + '»';
       document.getElementById('pdf-status-text').textContent = isDataUrl
         ? 'Подключён локальный PDF-файл для режима «' + modeLabel + '».'
         : 'Текущий файл для режима «' + modeLabel + '»: ' + pdfSrc;
@@ -804,18 +799,6 @@
 
       document.getElementById('pdf-url-input').value = isDataUrl ? '' : pdfSrc;
       document.getElementById('pdf-frame').src = pdfSrc;
-
-      document.getElementById('pdf-modal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePdfModal() {
-      document.getElementById('pdf-modal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function closePdfModalOnBackdrop(event) {
-      if (event.target && event.target.id === 'pdf-modal') closePdfModal();
     }
 
     function savePdfUrl() {
@@ -826,7 +809,7 @@
       }
       PDF_CATALOGS[currentMode] = val;
       savePdfCatalogs();
-      openPdfModal();
+      updatePdfSection();
     }
 
     function handlePdfFileUpload(event) {
@@ -837,7 +820,7 @@
         PDF_CATALOGS[currentMode] = e.target.result;
         savePdfCatalogs();
         event.target.value = '';
-        openPdfModal();
+        updatePdfSection();
       };
       reader.readAsDataURL(file);
     }
@@ -1031,6 +1014,8 @@
       var btnFull = document.getElementById('btn-full');
       if (btnShort) btnShort.classList.toggle('active', !isFull);
       if (btnFull) btnFull.classList.toggle('active', isFull);
+
+      updatePdfSection();
     }
 
     function openProduct(key) {
@@ -1077,9 +1062,10 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeProduct();
-        closePdfModal();
       }
     });
+
+    updatePdfSection();
   </script>
 </body>
 </html>
