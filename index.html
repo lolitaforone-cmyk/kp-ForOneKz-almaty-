@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #060a08 0%, #0a1f16 52%, #05110d 100%);
-      --surface: rgba(16, 29, 23, 0.88);
+      --surface: rgba(16, 29, 23, 0.92);
       --box-bg: rgba(255, 255, 255, 0.035);
       --text: #f3f8f5;
       --muted: #9eb5aa;
@@ -27,39 +27,40 @@
       background-image: var(--bg-gradient);
       background-attachment: fixed;
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 24px 18px 72px;
+      padding: 20px 16px 64px;
     }
 
     /* Верхняя панель */
     .topbar {
       position: sticky;
-      top: 12px;
+      top: 10px;
       z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: rgba(9, 20, 15, 0.94);
+      gap: 10px;
+      background: rgba(9, 20, 15, 0.96);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     .brand { font-weight: 800; font-size: 17px; color: #ffffff; letter-spacing: 0.02em; }
     .brand span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
 
-    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .switcher {
       display: inline-flex;
@@ -91,7 +92,7 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -99,6 +100,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: 0.2s ease;
     }
@@ -118,7 +120,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .nav a {
@@ -128,7 +130,7 @@
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       transition: 0.2s ease;
     }
@@ -140,8 +142,8 @@
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
@@ -154,24 +156,24 @@
       border: 1px solid rgba(52, 211, 153, 0.3);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.22; color: #ffffff; }
-    h2 { margin: 0 0 14px; font-size: 20px; color: #ffffff; }
+    h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.22; color: #ffffff; }
+    h2 { margin: 0 0 12px; font-size: 20px; color: #ffffff; }
     h3 { margin: 0 0 6px; font-size: 16px; color: #ffffff; }
     p { margin: 0 0 12px; }
     .muted { color: var(--muted); font-size: 14px; }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -180,6 +182,7 @@
       border-radius: 14px;
       padding: 16px;
       background: var(--box-bg);
+      min-width: 0;
     }
 
     .product-card {
@@ -192,6 +195,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .product-card:hover {
@@ -216,11 +220,12 @@
       border-radius: 14px;
       overflow: hidden;
       background: var(--box-bg);
+      min-width: 0;
     }
 
     .photo-card img {
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: cover;
       display: block;
       background: #11241c;
@@ -230,7 +235,7 @@
     .photo-caption strong { display: block; font-size: 14px; margin-bottom: 4px; color: #ffffff; }
     .photo-caption span { font-size: 13px; color: var(--muted); }
 
-    .kpi-value { font-size: 20px; font-weight: 800; margin-bottom: 4px; color: var(--highlight-bright); }
+    .kpi-value { font-size: 19px; font-weight: 800; margin-bottom: 4px; color: var(--highlight-bright); }
 
     ul.clean-list { margin: 0; padding-left: 18px; color: var(--muted); }
     ul.clean-list li { margin-bottom: 8px; }
@@ -246,7 +251,7 @@
       background: var(--accent-soft);
       border: 1px solid var(--border);
       font-size: 13px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       color: var(--text);
     }
 
@@ -258,6 +263,7 @@
       cursor: pointer;
       padding: 0;
       text-decoration: underline;
+      flex-shrink: 0;
     }
 
     .contact-actions {
@@ -272,12 +278,12 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(3, 8, 6, 0.84);
+      background: rgba(3, 8, 6, 0.86);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 14px;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -290,7 +296,7 @@
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       color: var(--text);
     }
@@ -300,7 +306,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-close {
@@ -320,23 +326,24 @@
 
     .modal-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin: 16px 0;
+      margin: 14px 0;
     }
 
-    .modal-gallery:empty { display: none; margin: 0; }
+    .modal-gallery.is-hidden { display: none; margin: 0; }
 
     .modal-photo {
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.03);
+      min-width: 0;
     }
 
     .modal-photo img {
       width: 100%;
-      height: 190px;
+      height: 180px;
       object-fit: cover;
       display: block;
       background: #11241c;
@@ -350,6 +357,14 @@
     }
 
     /* БЛОК PDF-КАТАЛОГА ВНИЗУ СТРАНИЦЫ */
+    .pdf-frame {
+      width: 100%;
+      height: 400px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #0a1510;
+    }
+
     .pdf-upload-box {
       border: 1px dashed var(--border);
       border-radius: 14px;
@@ -368,18 +383,41 @@
 
     .input-field {
       flex: 1 1 200px;
+      max-width: 100%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       color: #ffffff;
       font-size: 13px;
     }
 
     .input-field::placeholder { color: var(--muted); }
 
-    body.mode-short .full-only { display: none; }
-    body.mode-full .short-only { display: none; }
+    body.mode-short .full-only { display: none !important; }
+    body.mode-full .short-only { display: none !important; }
+
+    @media (max-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      body { background-attachment: scroll; }
+      .container { padding: 12px 10px 48px; }
+      .topbar { position: static; padding: 12px; border-radius: 14px; }
+      .controls { width: 100%; justify-content: space-between; }
+      .switcher { flex: 1; }
+      .switcher button { flex: 1; padding: 8px 10px; }
+      .card { padding: 16px; border-radius: 14px; }
+      h1 { font-size: 22px; }
+      h2 { font-size: 18px; }
+      .grid-2, .grid-3, .modal-gallery { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .photo-card img { height: 190px; }
+      .modal-photo img { height: 170px; }
+      .pdf-frame { height: 280px; }
+      .mode-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .contact-actions .btn { flex: 1 1 auto; }
+    }
 
     @media print {
       .topbar, .nav, .mode-banner, .contact-actions, .card-link-hint, .modal-backdrop, .pdf-upload-box { display: none !important; }
@@ -707,7 +745,7 @@
       </div>
 
       <div style="margin-top: 16px;">
-        <iframe id="pdf-frame" src="catalog-short.pdf" style="width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 14px; background: #0a1510;" title="Предпросмотр PDF каталога"></iframe>
+        <iframe id="pdf-frame" class="pdf-frame" src="catalog-short.pdf" title="Предпросмотр PDF каталога"></iframe>
       </div>
 
       <div class="pdf-upload-box">
@@ -957,10 +995,6 @@
           "Основной компонент: волокно бамбука и полимерно-композитное связующее для прочности и стабильности формы",
           "Поверхностный слой: декоративное покрытие с имитацией текстуры и оттенка, устойчивое к бытовым воздействиям",
           "Доборные элементы: стыковочные, угловые и стартовые профили под цвет покрытия"
-          "Плотность панелей 750 кг/м³"
-          "Влагостойкий состав, который позволяет устанавливать панели в влажных помещениях"
-          "Антивандальное покрытие, которое увеличивает срок службы панелей"
-          
         ]
       },
       "comp-stone": {
@@ -1025,9 +1059,9 @@
       var photos = isCompositionItem ? [] : (item.photos || []);
       if (!photos.length) {
         galleryEl.innerHTML = '';
-        galleryEl.style.display = 'none';
+        galleryEl.classList.add('is-hidden');
       } else {
-        galleryEl.style.display = '';
+        galleryEl.classList.remove('is-hidden');
         var galleryHtml = '';
         for (var i = 0; i < photos.length; i++) {
           var p = photos[i];
