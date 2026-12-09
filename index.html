@@ -286,7 +286,7 @@
       background: linear-gradient(145deg, #0d1d16 0%, #08120e 100%);
       border: 1px solid var(--highlight);
       border-radius: 20px;
-      max-width: 820px;
+      max-width: 880px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -334,7 +334,7 @@
 
     .modal-photo img {
       width: 100%;
-      height: 200px;
+      height: 190px;
       object-fit: cover;
       display: block;
       background: #11241c;
@@ -459,6 +459,29 @@
             <strong>Шоурум и подбор образцов</strong>
             <span>Живой просмотр фактур, оттенков и профилей перед заказом.</span>
           </div>
+        </div>
+      </div>
+
+      <!-- ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ В РЕЖИМЕ "ПОДРОБНО" (ПО 6 ФОТО В КАЖДОМ) -->
+      <div class="grid-2 full-only" style="margin-top: 14px;">
+        <div class="product-card" onclick="openProduct('apartments')">
+          <div>
+            <h3>Реализованные объекты квартир</h3>
+            <p class="muted" style="margin-bottom: 0;">
+              Подборка готовых решений для квартир: акцентные стены, гостиные, прихожие и сложные узлы (6 фото).
+            </p>
+          </div>
+          <span class="card-link-hint">Открыть галерею квартир (6 фото) →</span>
+        </div>
+
+        <div class="product-card" onclick="openProduct('commercial')">
+          <div>
+            <h3>Реализованные объекты коммерция</h3>
+            <p class="muted" style="margin-bottom: 0;">
+              Проекты для офисов, переговорных, салонов и коммерческих помещений с расчётом и монтажом под ключ (6 фото).
+            </p>
+          </div>
+          <span class="card-link-hint">Открыть галерею коммерции (6 фото) →</span>
         </div>
       </div>
     </section>
@@ -608,6 +631,40 @@
 
   <script>
     var PRODUCT_DETAILS = {
+      apartments: {
+        title: "Реализованные объекты квартир",
+        desc: "Примеры отделки стен, акцентных зон и сложных элементов в квартирах (6 фотографий).",
+        photos: [
+          { src: "photo15.jpg", caption: "Квартира — фото 1" },
+          { src: "photo16.jpg", caption: "Квартира — фото 2" },
+          { src: "photo17.jpg", caption: "Квартира — фото 3" },
+          { src: "photo18.jpg", caption: "Квартира — фото 4" },
+          { src: "photo19.jpg", caption: "Квартира — фото 5" },
+          { src: "photo20.jpg", caption: "Квартира — фото 6" }
+        ],
+        points: [
+          "Аккуратная стыковка материалов на стенах, откосах и нишах",
+          "Подбор оттенков и фактур под стиль интерьера квартиры",
+          "Монтаж с сохранением чистоты на объекте"
+        ]
+      },
+      commercial: {
+        title: "Реализованные объекты коммерция",
+        desc: "Примеры реализованных решений для коммерческих пространств и объектов (6 фотографий).",
+        photos: [
+          { src: "photo21.jpg", caption: "Коммерция — фото 1" },
+          { src: "photo22.jpg", caption: "Коммерция — фото 2" },
+          { src: "photo23.jpg", caption: "Коммерция — фото 3" },
+          { src: "photo24.jpg", caption: "Коммерция — фото 4" },
+          { src: "photo25.jpg", caption: "Коммерция — фото 5" },
+          { src: "photo26.jpg", caption: "Коммерция — фото 6" }
+        ],
+        points: [
+          "Практичные решения для помещений с высокой проходимостью",
+          "Работа по ТЗ, смете и договору с закрытием по АВР",
+          "Комплексная поставка материалов и выполнение монтажных работ"
+        ]
+      },
       panels: {
         title: "Бамбуковые стеновые панели",
         desc: "Крупноформатные панели для быстрой и чистой отделки стен без мокрых процессов. На фото ниже — фактуры и готовые узлы примыкания.",
