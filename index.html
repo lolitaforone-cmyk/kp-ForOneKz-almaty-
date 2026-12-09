@@ -359,40 +359,11 @@
     /* БЛОК PDF-КАТАЛОГА ВНИЗУ СТРАНИЦЫ */
     .pdf-frame {
       width: 100%;
-      height: 400px;
+      height: 420px;
       border: 1px solid var(--border);
       border-radius: 14px;
       background: #0a1510;
     }
-
-    .pdf-upload-box {
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: rgba(0, 0, 0, 0.25);
-      margin-top: 16px;
-    }
-
-    .pdf-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-      align-items: center;
-    }
-
-    .input-field {
-      flex: 1 1 200px;
-      max-width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      color: #ffffff;
-      font-size: 13px;
-    }
-
-    .input-field::placeholder { color: var(--muted); }
 
     body.mode-short .full-only { display: none !important; }
     body.mode-full .short-only { display: none !important; }
@@ -414,13 +385,13 @@
       .grid-2, .grid-3, .modal-gallery { grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .photo-card img { height: 190px; }
       .modal-photo img { height: 170px; }
-      .pdf-frame { height: 280px; }
+      .pdf-frame { height: 290px; }
       .mode-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
       .contact-actions .btn { flex: 1 1 auto; }
     }
 
     @media print {
-      .topbar, .nav, .mode-banner, .contact-actions, .card-link-hint, .modal-backdrop, .pdf-upload-box { display: none !important; }
+      .topbar, .nav, .mode-banner, .contact-actions, .card-link-hint, .modal-backdrop { display: none !important; }
       body { background: #fff !important; color: #111 !important; }
       .card, .box, .product-card, .photo-card { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
       h1, h2, h3, strong, .kpi-value { color: #111 !important; }
@@ -456,7 +427,7 @@
       <a href="#visualization" class="full-only">Замер и визуализация</a>
       <a href="#conditions">Условия</a>
       <a href="#contacts">Контакты</a>
-      <a href="#catalog-pdf">Каталог PDF</a>
+      <a href="#catalog-pdf">Каталог по Бамбуковым панелям</a>
     </nav>
 
     <div class="mode-banner short-only">
@@ -731,32 +702,21 @@
       </div>
     </section>
 
-    <!-- БЛОК 7: ОТДЕЛЬНОЕ ОКОШКО КАТАЛОГА PDF В САМОМ НИЗУ -->
+    <!-- БЛОК 7: КАТАЛОГ ПО БАМБУКОВЫМ ПАНЕЛЯМ -->
     <section class="card" id="catalog-pdf">
       <span class="badge">Каталог продукции</span>
-      <h2 id="pdf-section-title">Каталог</h2>
-      <p class="muted" id="pdf-status-text">
+      <h2>Каталог по Бамбуковым панелям</h2>
+      <p class="muted">
+        Просмотр и скачивание PDF-каталога по бамбуковым панелям.
       </p>
 
       <div class="contact-actions">
-        <a class="btn btn-primary" id="pdf-open-link" href="catalog-short.pdf" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
-        <a class="btn" id="pdf-download-link" href="catalog-short.pdf" download="ForOne-kz-short.pdf">Скачать PDF</a>
+        <a class="btn btn-primary" id="pdf-open-link" href="bamboo-catalog.pdf" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
+        <a class="btn" id="pdf-download-link" href="bamboo-catalog.pdf" download="ForOne-kz-bamboo-catalog.pdf">Скачать PDF</a>
       </div>
 
       <div style="margin-top: 16px;">
-        <iframe id="pdf-frame" class="pdf-frame" src="catalog-short.pdf" title="Предпросмотр PDF каталога"></iframe>
-      </div>
-
-      <div class="pdf-upload-box">
-        <strong style="font-size: 14px; color: #fff;">Подгрузить PDF-каталог для выбранного режима («Кратко» или «Подробно»)</strong>
-        <p class="muted" style="margin: 4px 0 0; font-size: 12px;">
-          Выберите PDF-файл с компьютера (сохранится для текущего режима в этом браузере) либо впишите имя файла из репозитория (например, catalog-short.pdf или catalog-full.pdf).
-        </p>
-        <div class="pdf-row">
-          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="input-field" onchange="handlePdfFileUpload(event)" />
-          <input type="text" id="pdf-url-input" class="input-field" placeholder="Имя файла или ссылка на PDF" />
-          <button type="button" class="btn btn-primary" onclick="savePdfUrl()">Сохранить PDF</button>
-        </div>
+        <iframe id="pdf-frame" class="pdf-frame" src="bamboo-catalog.pdf" title="Каталог по Бамбуковым панелям"></iframe>
       </div>
     </section>
 
@@ -787,81 +747,22 @@
   </div>
 
   <script>
+    // Укажите здесь имя вашего PDF-файла, загруженного в репозиторий рядом с index.html
+    var BAMBOO_CATALOG_PDF = 'bamboo-catalog.pdf';
+
     var currentMode = 'short';
-    var PDF_STORAGE_KEY = 'forone_kz_pdf_catalogs_v1';
 
-    var DEFAULT_PDF_CATALOGS = {
-      short: 'catalog-short.pdf',
-      full: 'catalog-full.pdf'
-    };
-
-    var PDF_CATALOGS = loadPdfCatalogs();
-
-    function loadPdfCatalogs() {
-      var copy = {
-        short: DEFAULT_PDF_CATALOGS.short,
-        full: DEFAULT_PDF_CATALOGS.full
-      };
-      try {
-        var raw = localStorage.getItem(PDF_STORAGE_KEY);
-        if (!raw) return copy;
-        var parsed = JSON.parse(raw);
-        if (parsed.short) copy.short = parsed.short;
-        if (parsed.full) copy.full = parsed.full;
-      } catch (e) {}
-      return copy;
-    }
-
-    function savePdfCatalogs() {
-      try {
-        localStorage.setItem(PDF_STORAGE_KEY, JSON.stringify(PDF_CATALOGS));
-      } catch (e) {
-        alert('Файл PDF слишком большой для сохранения в памяти браузера. Загрузите PDF в репозиторий GitHub и укажите имя файла.');
-      }
-    }
-
-    function updatePdfSection() {
-      var modeLabel = currentMode === 'full' ? 'Подробно' : 'Кратко';
-      var pdfSrc = PDF_CATALOGS[currentMode] || ('catalog-' + currentMode + '.pdf');
-      var isDataUrl = pdfSrc.indexOf('data:application/pdf') === 0;
-
-      document.getElementById('pdf-section-title').textContent = 'PDF-каталог — режим «' + modeLabel + '»';
-      document.getElementById('pdf-status-text').textContent = isDataUrl
-        ? 'Подключён локальный PDF-файл для режима «' + modeLabel + '».'
-        : 'Текущий файл для режима «' + modeLabel + '»: ' + pdfSrc;
-
+    function initBambooCatalog() {
       var openLink = document.getElementById('pdf-open-link');
       var downloadLink = document.getElementById('pdf-download-link');
-      openLink.href = pdfSrc;
-      downloadLink.href = pdfSrc;
-      downloadLink.setAttribute('download', 'ForOne-kz-' + currentMode + '.pdf');
+      var frame = document.getElementById('pdf-frame');
 
-      document.getElementById('pdf-url-input').value = isDataUrl ? '' : pdfSrc;
-      document.getElementById('pdf-frame').src = pdfSrc;
-    }
-
-    function savePdfUrl() {
-      var val = (document.getElementById('pdf-url-input').value || '').trim();
-      if (!val) {
-        alert('Введите имя файла (например, catalog-full.pdf) или ссылку на PDF.');
-        return;
+      if (openLink) openLink.href = BAMBOO_CATALOG_PDF;
+      if (downloadLink) {
+        downloadLink.href = BAMBOO_CATALOG_PDF;
+        downloadLink.setAttribute('download', BAMBOO_CATALOG_PDF);
       }
-      PDF_CATALOGS[currentMode] = val;
-      savePdfCatalogs();
-      updatePdfSection();
-    }
-
-    function handlePdfFileUpload(event) {
-      var file = event.target.files && event.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        PDF_CATALOGS[currentMode] = e.target.result;
-        savePdfCatalogs();
-        event.target.value = '';
-        updatePdfSection();
-      };
-      reader.readAsDataURL(file);
+      if (frame) frame.src = BAMBOO_CATALOG_PDF;
     }
 
     var PRODUCT_DETAILS = {
@@ -1041,8 +942,6 @@
       var btnFull = document.getElementById('btn-full');
       if (btnShort) btnShort.classList.toggle('active', !isFull);
       if (btnFull) btnFull.classList.toggle('active', isFull);
-
-      updatePdfSection();
     }
 
     function openProduct(key) {
@@ -1101,7 +1000,7 @@
       }
     });
 
-    updatePdfSection();
+    initBambooCatalog();
   </script>
 </body>
 </html>
