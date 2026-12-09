@@ -267,7 +267,7 @@
       margin-top: 14px;
     }
 
-    /* ВСПЛЫВАЮЩЕЕ ОКНО С ФОТОГРАФИЯМИ ПОЗИЦИИ */
+    /* ВСПЛЫВАЮЩИЕ ОКНА */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -347,6 +347,34 @@
       color: var(--muted);
     }
 
+    .pdf-upload-box {
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      margin-top: 14px;
+    }
+
+    .pdf-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .input-field {
+      flex: 1 1 200px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .input-field::placeholder { color: var(--muted); }
+
     body.mode-short .full-only { display: none; }
     body.mode-full .short-only { display: none; }
 
@@ -362,6 +390,7 @@
 <body class="mode-short">
   <div class="container">
 
+    <!-- ШАПКА САЙТА И ПЕРЕКЛЮЧАТЕЛЬ -->
     <div class="topbar">
       <div class="brand">
         ForOne.kz
@@ -372,15 +401,18 @@
           <button type="button" id="btn-short" class="active" onclick="setMode('short')">Кратко</button>
           <button type="button" id="btn-full" onclick="setMode('full')">Подробно</button>
         </div>
-        <button type="button" class="btn" onclick="window.print()">PDF</button>
+        <button type="button" class="btn" onclick="openPdfModal()">Каталог PDF</button>
+        <button type="button" class="btn" onclick="window.print()">Печать</button>
         <a class="btn btn-primary" href="#contacts">Контакты</a>
       </div>
     </div>
 
+    <!-- МЕНЮ БЫСТРОГО ПЕРЕХОДА ПО РАЗДЕЛАМ -->
     <nav class="nav">
       <a href="#about">О компании</a>
       <a href="#gallery">Фото и примеры</a>
       <a href="#products">Продукция и услуги</a>
+      <a href="#composition" class="full-only">Состав материалов</a>
       <a href="#visualization" class="full-only">Замер и визуализация</a>
       <a href="#conditions">Условия</a>
       <a href="#contacts">Контакты</a>
@@ -392,10 +424,11 @@
     </div>
 
     <div class="mode-banner full-only">
-      <span>Открыта <strong>подробная версия</strong> со всеми материалами, фото, визуализацией и условиями работы.</span>
+      <span>Открыта <strong>подробная версия</strong> со всеми материалами, составом, фото, визуализацией и условиями работы.</span>
       <button type="button" class="link-btn" onclick="setMode('short')">Свернуть до краткой →</button>
     </div>
 
+    <!-- БЛОК 1: О КОМПАНИИ -->
     <section class="card" id="about">
       <span class="badge">Презентация компании</span>
       <h1>Стеновые панели, лувера и монтаж под ключ</h1>
@@ -425,6 +458,7 @@
       </div>
     </section>
 
+    <!-- БЛОК 2: ГАЛЕРЕЯ ФОТОГРАФИЙ И РЕАЛИЗОВАННЫЕ ОБЪЕКТЫ -->
     <section class="card" id="gallery">
       <h2>Материалы и реализованные объекты</h2>
 
@@ -462,7 +496,6 @@
         </div>
       </div>
 
-      <!-- ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ В РЕЖИМЕ "ПОДРОБНО" (ПО 6 ФОТО В КАЖДОМ) -->
       <div class="grid-2 full-only" style="margin-top: 14px;">
         <div class="product-card" onclick="openProduct('apartments')">
           <div>
@@ -486,6 +519,7 @@
       </div>
     </section>
 
+    <!-- БЛОК 3: ПРОДУКЦИЯ И УСЛУГИ -->
     <section class="card" id="products">
       <h2>Продукция и услуги</h2>
       <p class="muted">Нажмите на любую позицию, чтобы открыть фото-примеры и подробное обоснование.</p>
@@ -547,6 +581,57 @@
       </div>
     </section>
 
+    <!-- НОВЫЙ БЛОК В РЕЖИМЕ "ПОДРОБНО": СОСТАВ МАТЕРИАЛОВ -->
+    <section class="card full-only" id="composition">
+      <h2>Состав материалов</h2>
+      <p class="muted">
+        Выберите вид панели или профиля, чтобы открыть подробный состав материала, структуру слоёв и особенности применения.
+      </p>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="product-card" onclick="openProduct('comp-bamboo')">
+          <div>
+            <h3>Бамбуковые панели</h3>
+            <p class="muted" style="margin-bottom: 0;">
+              Композитная структура на основе бамбукового волокна и связующих компонентов с декоративным верхним слоем.
+            </p>
+          </div>
+          <span class="card-link-hint">Узнать подробный состав →</span>
+        </div>
+
+        <div class="product-card" onclick="openProduct('comp-stone')">
+          <div>
+            <h3>Панели из гибкого камня</h3>
+            <p class="muted" style="margin-bottom: 0;">
+              Природная каменная крошка/основа на эластичном армирующем слое для работы с ровными и изогнутыми поверхностями.
+            </p>
+          </div>
+          <span class="card-link-hint">Узнать подробный состав →</span>
+        </div>
+
+        <div class="product-card" onclick="openProduct('comp-silicate')">
+          <div>
+            <h3>Панели из силикатного кальция</h3>
+            <p class="muted" style="margin-bottom: 0;">
+              Минеральный состав из силикатных и кальциевых компонентов с армирующими волокнами для высокой жёсткости и стойкости.
+            </p>
+          </div>
+          <span class="card-link-hint">Узнать подробный состав →</span>
+        </div>
+
+        <div class="product-card" onclick="openProduct('comp-louvers')">
+          <div>
+            <h3>Лувера</h3>
+            <p class="muted" style="margin-bottom: 0;">
+              Профильные декоративные элементы с заданной геометрией для оформления стен, перегородок и акцентных зон.
+            </p>
+          </div>
+          <span class="card-link-hint">Узнать подробный состав →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 4: ЗАМЕР И ВИЗУАЛИЗАЦИЯ (ТОЛЬКО ДЛЯ ПОДРОБНОЙ ВЕРСИИ) -->
     <section class="card full-only" id="visualization">
       <h2>Услуга замера и визуализации проекта</h2>
       <p class="muted">
@@ -568,6 +653,7 @@
       </div>
     </section>
 
+    <!-- БЛОК 5: УСЛОВИЯ СОТРУДНИЧЕСТВА -->
     <section class="card" id="conditions">
       <h2>Условия сотрудничества</h2>
       <ul class="clean-list">
@@ -578,6 +664,7 @@
       </ul>
     </section>
 
+    <!-- БЛОК 6: АДРЕС И КОНТАКТЫ -->
     <section class="card" id="contacts">
       <h2>Адрес и контакты</h2>
       <div class="grid-2">
@@ -605,12 +692,12 @@
 
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА ФОТО ПО КАЖДОЙ ПОЗИЦИИ -->
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА ФОТО И СОСТАВА ПО КАЖДОЙ ПОЗИЦИИ -->
   <div class="modal-backdrop" id="product-modal" onclick="closeModalOnBackdrop(event)">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <div>
-          <span class="badge" style="margin-bottom: 6px;">Фото и обоснование</span>
+          <span class="badge" id="modal-badge" style="margin-bottom: 6px;">Фото и обоснование</span>
           <h2 id="modal-title" style="margin: 0;">Название позиции</h2>
         </div>
         <button type="button" class="modal-close" onclick="closeProduct()" aria-label="Закрыть">×</button>
@@ -629,9 +716,135 @@
     </div>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ PDF-КАТАЛОГА ("КРАТКО" И "ПОДРОБНО") -->
+  <div class="modal-backdrop" id="pdf-modal" onclick="closePdfModalOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="badge" style="margin-bottom: 6px;">Каталог PDF</span>
+          <h2 id="pdf-modal-title" style="margin: 0;">PDF-каталог</h2>
+        </div>
+        <button type="button" class="modal-close" onclick="closePdfModal()" aria-label="Закрыть">×</button>
+      </div>
+
+      <p class="muted" id="pdf-status-text"></p>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="pdf-open-link" href="catalog-short.pdf" target="_blank" rel="noopener">Открыть PDF в новой вкладке</a>
+        <a class="btn" id="pdf-download-link" href="catalog-short.pdf" download>Скачать PDF</a>
+      </div>
+
+      <div id="pdf-preview-wrap" style="margin-top: 14px;">
+        <iframe id="pdf-frame" src="" style="width: 100%; height: 340px; border: 1px solid var(--border); border-radius: 12px; background: #0a1510;" title="Предпросмотр PDF каталога"></iframe>
+      </div>
+
+      <div class="pdf-upload-box">
+        <strong style="font-size: 14px; color: #fff;">Подгрузить или указать PDF для текущего режима</strong>
+        <p class="muted" style="margin: 4px 0 0; font-size: 12px;">
+          Выберите PDF-файл с компьютера (сохранится для текущего режима в этом браузере) либо укажите имя файла в репозитории (например, catalog-short.pdf или catalog-full.pdf).
+        </p>
+        <div class="pdf-row">
+          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="input-field" onchange="handlePdfFileUpload(event)" />
+          <input type="text" id="pdf-url-input" class="input-field" placeholder="Имя файла или ссылка на PDF" />
+          <button type="button" class="btn btn-primary" onclick="savePdfUrl()">Сохранить путь</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    var currentMode = 'short';
+    var PDF_STORAGE_KEY = 'forone_kz_pdf_catalogs_v1';
+
+    var DEFAULT_PDF_CATALOGS = {
+      short: 'catalog-short.pdf',
+      full: 'catalog-full.pdf'
+    };
+
+    var PDF_CATALOGS = loadPdfCatalogs();
+
+    function loadPdfCatalogs() {
+      var copy = {
+        short: DEFAULT_PDF_CATALOGS.short,
+        full: DEFAULT_PDF_CATALOGS.full
+      };
+      try {
+        var raw = localStorage.getItem(PDF_STORAGE_KEY);
+        if (!raw) return copy;
+        var parsed = JSON.parse(raw);
+        if (parsed.short) copy.short = parsed.short;
+        if (parsed.full) copy.full = parsed.full;
+      } catch (e) {}
+      return copy;
+    }
+
+    function savePdfCatalogs() {
+      try {
+        localStorage.setItem(PDF_STORAGE_KEY, JSON.stringify(PDF_CATALOGS));
+      } catch (e) {
+        alert('Файл PDF слишком большой для сохранения в памяти браузера. Загрузите PDF в репозиторий GitHub и укажите имя файла.');
+      }
+    }
+
+    function openPdfModal() {
+      var modeLabel = currentMode === 'full' ? 'Подробно' : 'Кратко';
+      var pdfSrc = PDF_CATALOGS[currentMode] || ('catalog-' + currentMode + '.pdf');
+      var isDataUrl = pdfSrc.indexOf('data:application/pdf') === 0;
+
+      document.getElementById('pdf-modal-title').textContent = 'PDF-каталог — режим «' + modeLabel + '»';
+      document.getElementById('pdf-status-text').textContent = isDataUrl
+        ? 'Подключён локальный PDF-файл для режима «' + modeLabel + '».'
+        : 'Текущий файл для режима «' + modeLabel + '»: ' + pdfSrc;
+
+      var openLink = document.getElementById('pdf-open-link');
+      var downloadLink = document.getElementById('pdf-download-link');
+      openLink.href = pdfSrc;
+      downloadLink.href = pdfSrc;
+      downloadLink.setAttribute('download', 'ForOne-kz-' + currentMode + '.pdf');
+
+      document.getElementById('pdf-url-input').value = isDataUrl ? '' : pdfSrc;
+      document.getElementById('pdf-frame').src = pdfSrc;
+
+      document.getElementById('pdf-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdf-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closePdfModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'pdf-modal') closePdfModal();
+    }
+
+    function savePdfUrl() {
+      var val = (document.getElementById('pdf-url-input').value || '').trim();
+      if (!val) {
+        alert('Введите имя файла (например, catalog-full.pdf) или ссылку на PDF.');
+        return;
+      }
+      PDF_CATALOGS[currentMode] = val;
+      savePdfCatalogs();
+      openPdfModal();
+    }
+
+    function handlePdfFileUpload(event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        PDF_CATALOGS[currentMode] = e.target.result;
+        savePdfCatalogs();
+        event.target.value = '';
+        openPdfModal();
+      };
+      reader.readAsDataURL(file);
+    }
+
     var PRODUCT_DETAILS = {
       apartments: {
+        badge: "Фото и обоснование",
         title: "Реализованные объекты квартир",
         desc: "Примеры отделки стен, акцентных зон и сложных элементов в квартирах (6 фотографий).",
         photos: [
@@ -649,6 +862,7 @@
         ]
       },
       commercial: {
+        badge: "Фото и обоснование",
         title: "Реализованные объекты коммерция",
         desc: "Примеры реализованных решений для коммерческих пространств и объектов (6 фотографий).",
         photos: [
@@ -666,6 +880,7 @@
         ]
       },
       panels: {
+        badge: "Фото и обоснование",
         title: "Бамбуковые стеновые панели",
         desc: "Крупноформатные панели для быстрой и чистой отделки стен без мокрых процессов. На фото ниже — фактуры и готовые узлы примыкания.",
         photos: [
@@ -679,6 +894,7 @@
         ]
       },
       louvers: {
+        badge: "Фото и обоснование",
         title: "Декоративные лувера",
         desc: "Объёмные реечные панели и перегородки для визуального зонирования и создания ритма на акцентных стенах.",
         photos: [
@@ -692,6 +908,7 @@
         ]
       },
       stone: {
+        badge: "Фото и обоснование",
         title: "Гибкий камень",
         desc: "Лёгкий и пластичный отделочный материал с натуральной фактурой камня для плоских и радиусных поверхностей.",
         photos: [
@@ -705,6 +922,7 @@
         ]
       },
       silicate: {
+        badge: "Фото и обоснование",
         title: "Панели из силикатного кальция",
         desc: "Надёжные плиты высокой плотности для отделки, перегородок и объектов с повышенными требованиями к прочности.",
         photos: [
@@ -718,6 +936,7 @@
         ]
       },
       visual: {
+        badge: "Фото и обоснование",
         title: "Выезд на замер и визуализация",
         desc: "Снимаем замеры день в день и заранее показываем, как панели и лувера будут выглядеть именно в вашем интерьере.",
         photos: [
@@ -731,6 +950,7 @@
         ]
       },
       montage: {
+        badge: "Фото и обоснование",
         title: "Монтаж и СМР под ключ",
         desc: "Профессиональная бригада выполняет раскрой, подгонку сложных узлов и установку со сдачей по акту выполненных работ.",
         photos: [
@@ -742,11 +962,68 @@
           "Аккуратная работа на чистовом ремонте",
           "Закрытие работ официальным актом выполненных работ (АВР)"
         ]
+      },
+      "comp-bamboo": {
+        badge: "Состав материала",
+        title: "Бамбуковые панели — подробный состав",
+        desc: "Материал сочетает натуральное бамбуковое сырьё, композитную основу и декоративное покрытие, обеспечивая выразительную фактуру и удобный монтаж.",
+        photos: [
+          { src: "photo1.jpg", caption: "Бамбуковые панели в отделке стены" },
+          { src: "photo5.jpg", caption: "Профили и стыки при монтаже" }
+        ],
+        points: [
+          "Основной компонент: волокно бамбука и полимерно-композитное связующее для прочности и стабильности формы",
+          "Поверхностный слой: декоративное покрытие с имитацией текстуры и оттенка, устойчивое к бытовым воздействиям",
+          "Доборные элементы: стыковочные, угловые и стартовые профили под цвет покрытия"
+        ]
+      },
+      "comp-stone": {
+        badge: "Состав материала",
+        title: "Панели из гибкого камня — подробный состав",
+        desc: "Тонкий и эластичный листовой материал, созданный на базе натурального каменного слоя и гибкой армирующей основы.",
+        photos: [
+          { src: "photo7.jpg", caption: "Фактура гибкого камня" },
+          { src: "photo8.jpg", caption: "Применение на изогнутых поверхностях" }
+        ],
+        points: [
+          "Лицевой слой: тонкий срез/крошка натурального камня с природным рельефом и рисунком",
+          "Армирующая и несущая основа: гибкий полимерно-волокнистый слой, позволяющий изгибать материал без растрескивания",
+          "Сопутствующие составы: клеевые составы и защитные пропитки под тип основания"
+        ]
+      },
+      "comp-silicate": {
+        badge: "Состав материала",
+        title: "Панели из силикатного кальция — подробный состав",
+        desc: "Жёсткие плитные материалы минерального происхождения, рассчитанные на повышенную прочность, геометрическую стабильность и долговечность.",
+        photos: [
+          { src: "photo9.jpg", caption: "Структура панели из силикатного кальция" },
+          { src: "photo10.jpg", caption: "Применение в отделке и конструкциях" }
+        ],
+        points: [
+          "Минеральная матрица: гидросиликат кальция, формирующий плотную и стабильную структуру плиты",
+          "Армирование: распределённые волокна для повышения прочности на изгиб и устойчивости к сколам",
+          "Назначение: подходит для стен, перегородок и подготовки оснований под финишную отделку"
+        ]
+      },
+      "comp-louvers": {
+        badge: "Состав материала",
+        title: "Лувера — подробный состав",
+        desc: "Реечные декоративные элементы с чётким профилем сечения для формирования объёмного рельефа и зонирования пространства.",
+        photos: [
+          { src: "photo2.jpg", caption: "Декоративные лувера в интерьере" },
+          { src: "photo6.jpg", caption: "Зонирование и акцентные решения с луверами" }
+        ],
+        points: [
+          "Конструкция: профилированные ламели/рейки с заданной глубиной и шагом для создания игры света и тени",
+          "Материальная основа: композитные или деревосодержащие/декоративные профили в зависимости от линейки и задачи проекта",
+          "Монтаж и узлы: крепление на подготовленное основание или каркас с аккуратным оформлением торцов и примыканий"
+        ]
       }
     };
 
     function setMode(mode) {
-      var isFull = mode === 'full';
+      currentMode = mode === 'full' ? 'full' : 'short';
+      var isFull = currentMode === 'full';
       document.body.classList.remove('mode-short', 'mode-full');
       document.body.classList.add(isFull ? 'mode-full' : 'mode-short');
 
@@ -760,6 +1037,7 @@
       var item = PRODUCT_DETAILS[key];
       if (!item) return;
 
+      document.getElementById('modal-badge').textContent = item.badge || 'Фото и обоснование';
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.desc;
 
@@ -797,7 +1075,10 @@
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeProduct();
+      if (e.key === 'Escape') {
+        closeProduct();
+        closePdfModal();
+      }
     });
   </script>
 </body>
