@@ -1012,21 +1012,29 @@
       var item = PRODUCT_DETAILS[key];
       if (!item) return;
 
-      document.getElementById('modal-badge').textContent = item.badge || 'Фото и обоснование';
+      var isCompositionItem = key.indexOf('comp-') === 0;
+      document.getElementById('modal-badge').textContent = item.badge || (isCompositionItem ? 'Состав материала' : 'Фото и обоснование');
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.desc;
 
-      var galleryHtml = '';
-      var photos = item.photos || [];
-      for (var i = 0; i < photos.length; i++) {
-        var p = photos[i];
-        galleryHtml +=
-          '<div class="modal-photo">' +
-            '<img src="' + p.src + '" alt="' + item.title + '" />' +
-            '<p>' + p.caption + '</p>' +
-          '</div>';
+      var galleryEl = document.getElementById('modal-gallery');
+      var photos = isCompositionItem ? [] : (item.photos || []);
+      if (!photos.length) {
+        galleryEl.innerHTML = '';
+        galleryEl.style.display = 'none';
+      } else {
+        galleryEl.style.display = '';
+        var galleryHtml = '';
+        for (var i = 0; i < photos.length; i++) {
+          var p = photos[i];
+          galleryHtml +=
+            '<div class="modal-photo">' +
+              '<img src="' + p.src + '" alt="' + item.title + '" />' +
+              '<p>' + p.caption + '</p>' +
+            '</div>';
+        }
+        galleryEl.innerHTML = galleryHtml;
       }
-      document.getElementById('modal-gallery').innerHTML = galleryHtml;
 
       var pointsHtml = '';
       for (var j = 0; j < item.points.length; j++) {
